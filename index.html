@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CYBER ENGINE V4.8</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  background: #020604;
+  color: #00ff88;
+  font-family: monospace;
+  padding: 25px;
+}
+h1 {
+  letter-spacing: 4px;
+  text-shadow: 0 0 20px #00ff88;
+}
+.radar {
+  width: 180px;
+  height: 180px;
+  margin: 35px auto;
+  border: 2px solid #00ff88;
+  border-radius: 50%;
+  background: repeating-radial-gradient(
+    circle, transparent 0 25px, #125c38 26px 27px
+  );
+  position: relative;
+  overflow: hidden;
+}
+.radar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: conic-gradient(
+    transparent 75%, #00ff8877
+  );
+  animation: rotate 2s linear infinite;
+}
+@keyframes rotate {
+  to { transform: rotate(360deg); }
+}
+#terminal {
+  background: #000;
+  border: 1px solid #125c38;
+  padding: 20px;
+  min-height: 240px;
+  line-height: 1.8;
+  font-size: 12px;
+  white-space: pre-wrap;
+}
+progress {
+  width: 100%;
+  height: 18px;
+  accent-color: #00ff88;
+}
+@media (max-width: 600px) {
+  body { padding: 12px; }
+  h1 { font-size: 22px; }
+  .radar {
+    width: 150px;
+    height: 150px;
+  }
+  #terminal {
+    font-size: 11px;
+    overflow-wrap: anywhere;
+  }
+}</style>
+</head>
+<body>
+<h1>CYBER ENGINE</h1>
+<p>V4.8 // SECURITY SIMULATION</p>
+<div class="radar"></div>
+<pre id="terminal"></pre>
+<progress id="bar" value="0" max="100"></progress>
+<p id="status">INITIALIZING...</p>
+<script>
+const logs = [
+  "[+] INITIALIZING SECURITY ENGINE",
+  "[+] LOADING VIRTUAL MODULES",
+  "[+] ESTABLISHING VIRTUAL SESSION",
+  "[+] EXECUTING DIAGNOSTICS",
+  "[+] ANALYZING TEST ENVIRONMENT",
+  "[+] VERIFYING SYSTEM RESPONSE",
+  "[+] SESSION ESTABLISHED",
+  "[+] SIMULATION COMPLETE",
+  "[+] NO DEVICE OR LOCATION DATA COLLECTED"
+];
+
+let i = 0;
+const timer = setInterval(() => {
+  document.getElementById("terminal").textContent
+    += logs[i] + "\n";
+  i++;
+  let percent = Math.round(i / logs.length * 100);
+  document.getElementById("bar").value = percent;
+  document.getElementById("status").textContent
+    = "PROCESS: " + percent + "%";
+  if (i === logs.length) clearInterval(timer);
+}, 900);
+</script>
+</body>
+</html>
